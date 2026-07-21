@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/academic-figure-ppt-spec/palette-extraction.schema.json",
+  "title": "Deterministic Palette Extraction Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "background_candidates",
+    "foreground_palette"
+  ],
+  "properties": {
+    "background_candidates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/colorEntry"
+      }
+    },
+    "foreground_palette": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/colorEntry"
+      }
+    }
+  },
+  "$defs": {
+    "colorEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hex",
+        "rgb",
+        "pixel_ratio",
+        "confidence"
+      ],
+      "properties": {
+        "hex": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        },
+        "rgb": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "pixel_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    }
+  }
+}

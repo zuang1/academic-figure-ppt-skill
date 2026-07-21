@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/academic-figure-ppt-spec/image-inspection.schema.json",
+  "title": "Image Inspection Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "width_px",
+    "height_px",
+    "aspect_ratio",
+    "color_mode",
+    "has_alpha",
+    "file_size_bytes",
+    "warnings"
+  ],
+  "properties": {
+    "width_px": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "height_px": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "aspect_ratio": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "color_mode": {
+      "type": "string",
+      "minLength": 1
+    },
+    "has_alpha": {
+      "type": "boolean"
+    },
+    "file_size_bytes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

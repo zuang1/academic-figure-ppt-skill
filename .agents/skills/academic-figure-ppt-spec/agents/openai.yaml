@@ -1,0 +1,5 @@
+interface:
+  display_name: "Academic Figure PPT Spec"
+  short_description: "Turn academic figures into PPT reconstruction specs"
+  default_prompt: "Use $academic-figure-ppt-spec to analyze this academic figure's visual structure and produce a schema-validated PowerPoint reconstruction specification."
+

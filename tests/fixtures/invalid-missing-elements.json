@@ -1,0 +1,73 @@
+{
+  "schema_version": "0.3.0",
+  "source": {
+    "input_file": "paper-figure.png",
+    "figure_type": "framework_diagram",
+    "analysis_scope": "visual_structure_only",
+    "original_preserved": true
+  },
+  "canvas": {
+    "aspect_ratio": {
+      "width": 16,
+      "height": 9
+    },
+    "coordinate_system": "normalized_0_100",
+    "background_color": "#FFFFFF",
+    "reading_order": [
+      "left_to_right"
+    ]
+  },
+  "regions": [
+    {
+      "id": "region-main",
+      "label": "Main region",
+      "bbox": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "reading_order": 1,
+      "z_index": 0
+    }
+  ],
+  "palette": [
+    {
+      "id": "color-primary",
+      "color": "#D9EAF7",
+      "usage": "Module fill"
+    }
+  ],
+  "text_styles": [
+    {
+      "id": "style-label",
+      "role": "Module label",
+      "font_family": "Arial",
+      "font_size_pt": 12,
+      "font_weight": "regular",
+      "color": "#1F2937",
+      "horizontal_alignment": "center",
+      "vertical_alignment": "middle"
+    }
+  ],
+  "connectors": [],
+  "groups": [],
+  "icon_candidates": [],
+  "external_assets": [],
+  "drawing_sequence": [
+    {
+      "order": 1,
+      "operation": "Draw the missing module.",
+      "target_ids": [
+        "element-module"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "complete",
+    "schema_validated": true,
+    "schema_errors": [],
+    "warnings": [],
+    "uncertainties": []
+  }
+}

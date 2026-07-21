@@ -1,0 +1,725 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/academic-figure-ppt-spec/figure-reconstruction.schema.json",
+  "title": "Academic Figure PowerPoint Reconstruction Specification",
+  "description": "Visual-only reconstruction specification for redrawing an academic figure in PowerPoint.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source",
+    "canvas",
+    "regions",
+    "palette",
+    "text_styles",
+    "elements",
+    "connectors",
+    "groups",
+    "icon_candidates",
+    "external_assets",
+    "drawing_sequence",
+    "validation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.3.0"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "canvas": {
+      "$ref": "#/$defs/canvas"
+    },
+    "regions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/region"
+      }
+    },
+    "palette": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/paletteEntry"
+      }
+    },
+    "text_styles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/textStyle"
+      }
+    },
+    "elements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/element"
+      }
+    },
+    "connectors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/connector"
+      }
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/group"
+      }
+    },
+    "icon_candidates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/iconCandidate"
+      }
+    },
+    "external_assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/externalAsset"
+      }
+    },
+    "drawing_sequence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/drawingStep"
+      }
+    },
+    "validation": {
+      "$ref": "#/$defs/validation"
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "hexColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?$"
+    },
+    "bbox": {
+      "type": "array",
+      "description": "Normalized [x, y, width, height] coordinates on a 0-100 canvas.",
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        }
+      ],
+      "items": false,
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "reconstructionStrategy": {
+      "enum": [
+        "PPT_BASIC_SHAPE",
+        "PPT_COMPOSITE_SHAPE",
+        "PPT_FREEFORM",
+        "SVG_CODE_GENERATION",
+        "GPT_IMAGE_VECTOR_PREP",
+        "EXTERNAL_SVG_SEARCH",
+        "RASTER_PRESERVATION",
+        "EQUATION"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input_file",
+        "figure_type",
+        "analysis_scope",
+        "original_preserved"
+      ],
+      "properties": {
+        "input_file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "figure_type": {
+          "enum": [
+            "method_diagram",
+            "framework_diagram",
+            "flowchart",
+            "network_architecture",
+            "conceptual_diagram",
+            "other"
+          ]
+        },
+        "analysis_scope": {
+          "const": "visual_structure_only"
+        },
+        "original_preserved": {
+          "const": true
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "canvas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "aspect_ratio",
+        "coordinate_system",
+        "background_color",
+        "reading_order"
+      ],
+      "properties": {
+        "aspect_ratio": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "width",
+            "height"
+          ],
+          "properties": {
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "coordinate_system": {
+          "const": "normalized_0_100"
+        },
+        "background_color": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "reading_order": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "bbox",
+        "reading_order",
+        "z_index"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bbox": {
+          "$ref": "#/$defs/bbox"
+        },
+        "reading_order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "z_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "notes": {
+          "type": "string"
+        },
+        "uncertainty": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "paletteEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "color",
+        "usage"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "color": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "usage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approximate": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "textStyle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "role",
+        "font_family",
+        "font_size_pt",
+        "font_weight",
+        "color",
+        "horizontal_alignment",
+        "vertical_alignment"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "font_family": {
+          "type": "string",
+          "minLength": 1
+        },
+        "font_size_pt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "font_weight": {
+          "enum": [
+            "regular",
+            "medium",
+            "semibold",
+            "bold"
+          ]
+        },
+        "color": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "horizontal_alignment": {
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "vertical_alignment": {
+          "enum": [
+            "top",
+            "middle",
+            "bottom"
+          ]
+        }
+      }
+    },
+    "visualStyle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fill_color",
+        "stroke_color",
+        "stroke_width_pt",
+        "text_color"
+      ],
+      "properties": {
+        "fill_color": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/hexColor"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stroke_color": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/hexColor"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stroke_width_pt": {
+          "type": "number",
+          "minimum": 0
+        },
+        "text_color": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/hexColor"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "corner_radius": {
+          "type": "number",
+          "minimum": 0
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "element": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "element_type",
+        "bbox",
+        "reconstruction_strategy",
+        "ppt_shape",
+        "style",
+        "z_index",
+        "confidence",
+        "uncertainty"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "element_type": {
+          "enum": [
+            "container",
+            "shape",
+            "text",
+            "icon",
+            "equation",
+            "image",
+            "decoration"
+          ]
+        },
+        "region_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "bbox": {
+          "$ref": "#/$defs/bbox"
+        },
+        "reconstruction_strategy": {
+          "$ref": "#/$defs/reconstructionStrategy"
+        },
+        "ppt_shape": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content": {
+          "type": "string"
+        },
+        "text_style_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "style": {
+          "$ref": "#/$defs/visualStyle"
+        },
+        "z_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "uncertainty": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "connector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "from_element",
+        "to_element",
+        "route",
+        "line_color",
+        "line_width_pt",
+        "line_style",
+        "start_arrow",
+        "end_arrow",
+        "z_index"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "from_element": {
+          "$ref": "#/$defs/identifier"
+        },
+        "to_element": {
+          "$ref": "#/$defs/identifier"
+        },
+        "label": {
+          "type": "string"
+        },
+        "route": {
+          "enum": [
+            "straight",
+            "orthogonal",
+            "curved",
+            "freeform"
+          ]
+        },
+        "line_color": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "line_width_pt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "line_style": {
+          "enum": [
+            "solid",
+            "dash",
+            "dot"
+          ]
+        },
+        "start_arrow": {
+          "type": "string"
+        },
+        "end_arrow": {
+          "type": "string"
+        },
+        "z_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "uncertainty": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "element_ids",
+        "z_index"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "element_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "z_index": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "iconCandidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "element_id",
+        "description",
+        "reconstruction_strategy",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "element_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reconstruction_strategy": {
+          "$ref": "#/$defs/reconstructionStrategy"
+        },
+        "status": {
+          "enum": [
+            "native",
+            "planned",
+            "deferred",
+            "preserve-raster"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "externalAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "source",
+        "license",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "kind": {
+          "enum": [
+            "svg",
+            "png",
+            "font",
+            "other"
+          ]
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "not-needed",
+            "planned",
+            "deferred",
+            "provided-by-user"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "drawingStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "order",
+        "operation",
+        "target_ids"
+      ],
+      "properties": {
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "operation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "schema_validated",
+        "schema_errors",
+        "warnings",
+        "uncertainties"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "complete",
+            "complete_with_warnings"
+          ]
+        },
+        "schema_validated": {
+          "const": true
+        },
+        "schema_errors": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "uncertainties": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": "0.3.0",
+  "source": {
+    "input_file": "paper-figure.png",
+    "figure_type": "framework_diagram",
+    "analysis_scope": "visual_structure_only",
+    "original_preserved": true,
+    "notes": "Minimal local validation fixture."
+  },
+  "canvas": {
+    "aspect_ratio": {
+      "width": 16,
+      "height": 9
+    },
+    "coordinate_system": "normalized_0_100",
+    "background_color": "#FFFFFF",
+    "reading_order": [
+      "left_to_right"
+    ]
+  },
+  "regions": [
+    {
+      "id": "region-main",
+      "label": "Main region",
+      "bbox": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "reading_order": 1,
+      "z_index": 0
+    }
+  ],
+  "palette": [
+    {
+      "id": "color-primary",
+      "color": "#D9EAF7",
+      "usage": "Module fill",
+      "approximate": true
+    }
+  ],
+  "text_styles": [
+    {
+      "id": "style-label",
+      "role": "Module label",
+      "font_family": "Arial",
+      "font_size_pt": 12,
+      "font_weight": "regular",
+      "color": "#1F2937",
+      "horizontal_alignment": "center",
+      "vertical_alignment": "middle"
+    }
+  ],
+  "elements": [
+    {
+      "id": "element-module",
+      "element_type": "shape",
+      "region_id": "region-main",
+      "bbox": [
+        25,
+        35,
+        50,
+        30
+      ],
+      "reconstruction_strategy": "PPT_BASIC_SHAPE",
+      "ppt_shape": "Rounded Rectangle",
+      "content": "Module",
+      "text_style_id": "style-label",
+      "style": {
+        "fill_color": "#D9EAF7",
+        "stroke_color": "#2563EB",
+        "stroke_width_pt": 1,
+        "text_color": "#1F2937",
+        "corner_radius": 6,
+        "opacity": 1
+      },
+      "z_index": 1,
+      "confidence": 0.95,
+      "uncertainty": null
+    }
+  ],
+  "connectors": [],
+  "groups": [],
+  "icon_candidates": [],
+  "external_assets": [],
+  "drawing_sequence": [
+    {
+      "order": 1,
+      "operation": "Draw the main module as a rounded rectangle.",
+      "target_ids": [
+        "element-module"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "complete_with_warnings",
+    "schema_validated": true,
+    "schema_errors": [],
+    "warnings": [
+      "This minimal fixture does not include an annotated_reference.png artifact."
+    ],
+    "uncertainties": []
+  }
+}

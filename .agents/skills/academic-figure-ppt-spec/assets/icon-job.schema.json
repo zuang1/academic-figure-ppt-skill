@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/academic-figure-ppt-spec/icon-job.schema.json",
+  "title": "Prepared Icon Image-Generation Job",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "element_id",
+    "semantic_description",
+    "source_image",
+    "source_bbox",
+    "crop_path",
+    "mask_path",
+    "prompt_path",
+    "expected_output_path",
+    "preserve",
+    "remove",
+    "prohibited_changes",
+    "background",
+    "target_style",
+    "target_palette",
+    "status",
+    "confidence"
+  ],
+  "properties": {
+    "element_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "semantic_description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_image": {
+      "$ref": "#/$defs/path"
+    },
+    "source_bbox": {
+      "$ref": "#/$defs/bbox"
+    },
+    "crop_path": {
+      "$ref": "#/$defs/path"
+    },
+    "mask_path": {
+      "$ref": "#/$defs/path"
+    },
+    "prompt_path": {
+      "$ref": "#/$defs/path"
+    },
+    "expected_output_path": {
+      "$ref": "#/$defs/path"
+    },
+    "preserve": {
+      "$ref": "#/$defs/nonEmptyStringList"
+    },
+    "remove": {
+      "$ref": "#/$defs/nonEmptyStringList"
+    },
+    "prohibited_changes": {
+      "$ref": "#/$defs/nonEmptyStringList"
+    },
+    "background": {
+      "const": "transparent"
+    },
+    "target_style": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_palette": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^#[0-9A-F]{6}$"
+      }
+    },
+    "status": {
+      "enum": [
+        "prepared",
+        "generated",
+        "skipped"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "generated_file": {
+      "$ref": "#/$defs/path"
+    },
+    "generation_method": {
+      "const": "CODEX_BUILTIN_IMAGEGEN"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "generated"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "generated_file",
+          "generation_method"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bbox": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        }
+      ],
+      "items": false,
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "nonEmptyStringList": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}
